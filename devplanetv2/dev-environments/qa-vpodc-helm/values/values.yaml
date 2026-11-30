@@ -239,6 +239,11 @@ etl:
                 - name: _case_id
                   src: id
                   fn: set
+  image:
+    tube:
+      tag: "2026.11"
+    spark:
+      tag: "2026.11"
 
 fence:
   usersync:
@@ -256,8 +261,9 @@ fence:
     fenceJwtKeys: qa-vpodc-fence-jwt
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/fence
-    tag: "15.1.1"
+    tag: "2026.11"
   FENCE_CONFIG_PUBLIC:
+    ACCESS_TOKEN_RENEWAL_THRESHOLD: 300
     ALLOW_NEW_USER_ON_LOGIN: false
 
 frontend-framework:
@@ -299,8 +305,7 @@ hatchery:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/hatchery
-    tag: "fix_empty_volumes_when_needed"
-    pullPolicy: Always
+    tag: "2026.11"
   hatchery:
     reaper:
       enabled: false
@@ -333,7 +338,7 @@ hatchery:
         "sidecar": {
           "cpu-limit": "1.0",
           "memory-limit": "256Mi",
-          "image": "707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/ecs-ws-sidecar:2026.07",
+          "image": "707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/ecs-ws-sidecar:2026.11",
           "env": {
             "NAMESPACE": "default",
             "HOSTNAME": "qa-vpodc.planx-pla.net"
@@ -383,7 +388,8 @@ hatchery:
               "--FileContentsManager.always_delete_dir=True",
               "--FileContentsManager.delete_to_trash=False",
               "--AsyncFileContentsManager.always_delete_dir=True",
-              "--AsyncFileContentsManager.delete_to_trash=False"
+              "--AsyncFileContentsManager.delete_to_trash=False",
+              "--ContentsManager.allow_hidden=True"
             ],
             "path-rewrite": "/lw-workspace/proxy/",
             "use-tls": "false",
@@ -423,7 +429,8 @@ hatchery:
               "--FileContentsManager.always_delete_dir=True",
               "--FileContentsManager.delete_to_trash=False",
               "--AsyncFileContentsManager.always_delete_dir=True",
-              "--AsyncFileContentsManager.delete_to_trash=False"
+              "--AsyncFileContentsManager.delete_to_trash=False",
+              "--ContentsManager.allow_hidden=True"
             ],
             "path-rewrite": "/lw-workspace/proxy/",
             "use-tls": "false",
@@ -459,7 +466,8 @@ hatchery:
               "--FileContentsManager.always_delete_dir=True",
               "--FileContentsManager.delete_to_trash=False",
               "--AsyncFileContentsManager.always_delete_dir=True",
-              "--AsyncFileContentsManager.delete_to_trash=False"
+              "--AsyncFileContentsManager.delete_to_trash=False",
+              "--ContentsManager.allow_hidden=True"
             ],
             "path-rewrite": "/lw-workspace/proxy/",
             "use-tls": "false",
@@ -499,7 +507,8 @@ hatchery:
               "--FileContentsManager.always_delete_dir=True",
               "--FileContentsManager.delete_to_trash=False",
               "--AsyncFileContentsManager.always_delete_dir=True",
-              "--AsyncFileContentsManager.delete_to_trash=False"
+              "--AsyncFileContentsManager.delete_to_trash=False",
+              "--ContentsManager.allow_hidden=True"
             ],
             "path-rewrite": "/lw-workspace/proxy/",
             "use-tls": "false",
@@ -538,7 +547,8 @@ hatchery:
               "--FileContentsManager.always_delete_dir=True",
               "--FileContentsManager.delete_to_trash=False",
               "--AsyncFileContentsManager.always_delete_dir=True",
-              "--AsyncFileContentsManager.delete_to_trash=False"
+              "--AsyncFileContentsManager.delete_to_trash=False",
+              "--ContentsManager.allow_hidden=True"
             ],
             "path-rewrite": "/lw-workspace/proxy/",
             "use-tls": "false",
@@ -1018,7 +1028,7 @@ revproxy:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/nginx
-    tag: '1.30.6'
+    tag: '1.31.9'
   ingress:
     aws:
       group: devplanetv2
@@ -1031,16 +1041,6 @@ sheepdog:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/sheepdog
-    tag: "2026.11"
-spark:
-  enabled: true
-  image:
-    repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/gen3-spark
-    tag: "2026.11"
-tube:
-  enabled: true
-  image:
-    repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/tube
     tag: "2026.11"
 wts:
   enabled: true
