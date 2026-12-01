@@ -197,7 +197,16 @@ fence:
       devplanetv1-data-bucket:
         cred: fence_bot
       cdis-presigned-url-test:
-        cred: fence_bot    
+        cred: fence_bot
+    GA4GH_VISA_V1_CLAIM_REQUIRED_FIELDS:
+      type:
+        - "https://ras.nih.gov/visas/v1.1"
+        - "https://ras.nih.gov/visas/v1"
+      value:
+        - "https://sts.nih.gov/passport/dbgap/v1.1"
+        - "https://stsstg.nih.gov/passport/dbgap/v1.1"
+      source:
+        - "https://ncbi.nlm.nih.gov/gap"    
 fluentd:
   enabled: true
   image:
