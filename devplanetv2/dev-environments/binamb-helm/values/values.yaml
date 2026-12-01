@@ -206,7 +206,8 @@ fence:
         - "https://sts.nih.gov/passport/dbgap/v1.1"
         - "https://stsstg.nih.gov/passport/dbgap/v1.1"
       source:
-        - "https://ncbi.nlm.nih.gov/gap"    
+        - "https://ncbi.nlm.nih.gov/gap"
+        - "https://stsstg.nih.gov"
 fluentd:
   enabled: true
   image:
