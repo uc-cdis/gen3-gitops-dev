@@ -1006,8 +1006,7 @@ ohdsi-webapi:
     createK8sOhdsiWebApiConfigSecret: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/ohdsi-webapi
-    # tag: 2.15.0-DEV
-    tag: fix_log_data_access_exception
+    tag: 2.15.0-DEV
 peregrine:
   enabled: true
   image:
