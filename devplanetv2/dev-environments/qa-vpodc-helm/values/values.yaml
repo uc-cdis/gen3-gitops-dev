@@ -372,7 +372,7 @@ hatchery:
             },
             "squashfs_mount": {
               "enabled": true,
-              "source_sqsh": "/image/apps-2026-09-08.sqsh"
+              "source_sqsh": "/image/apps-2026-11-19.sqsh"
             },
             "command": [
               "/jupyterlab-start.sh"
@@ -413,7 +413,7 @@ hatchery:
             },
             "squashfs_mount": {
               "enabled": true,
-              "source_sqsh": "/image/apps-2026-09-08.sqsh"
+              "source_sqsh": "/image/apps-2026-11-19.sqsh"
             },
             "command": [
               "/jupyterlab-start.sh"
@@ -491,7 +491,7 @@ hatchery:
             },
             "squashfs_mount": {
               "enabled": true,
-              "source_sqsh": "/image/apps-2026-09-08.sqsh"
+              "source_sqsh": "/image/apps-2026-11-19.sqsh"
             },
             "command": [
               "/jupyterlab-start.sh"
