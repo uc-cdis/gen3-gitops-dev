@@ -404,7 +404,7 @@ hatchery:
             "cpu-limit": "2.0",
             "gpu": false,
             "memory-limit": "4Gi",
-            "name": "Standard (2CPU/4GB RAM, CPU only)",
+            "name": "Standard (2CPU/4GB RAM, CPU only) - WSL apps-2026-11-19.sqsh",
             "image": "quay.io/cdis/jupyterlab-generic:feat_alphagenome-notebook",
             "pull_policy": "Always",
             "env": {
