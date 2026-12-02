@@ -259,14 +259,6 @@ global:
     wafv2:
       enabled: true
       wafAclArn: "arn:aws:wafv2:us-east-1:707767160287:regional/webacl/devplanetv2-waf/c05150c9-4200-4a0e-8a46-3856379b12bc"
-    mtls:
-      enabled: true
-      port: 443
-      mode: verify
-      trustStore: "truststore"
-      mtlsHostname: ""
-      ignoreClientCertificateExpiry: false
-      advertiseTrustStoreCaNames: "off"
   dev: false
   dictionaryUrl: https://s3.amazonaws.com/dictionary-artifacts/gtexdictionary/feat/update_bdc_dd/schema.json
   dispatcherJobNum: '10'
@@ -1203,6 +1195,14 @@ revproxy:
     tag: '1.30.6'
   ingress:
     aws:
+      mtls:
+        enabled: true
+        port: 443
+        mode: verify
+        trustStore: "truststore"
+        mtlsHostname: ""
+        ignoreClientCertificateExpiry: false
+        advertiseTrustStoreCaNames: "off"
       group: qa-dcp-helm
 sheepdog:
   autoscaling:
