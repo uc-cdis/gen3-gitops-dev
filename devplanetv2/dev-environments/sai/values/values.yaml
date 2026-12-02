@@ -83,7 +83,7 @@ gen3-workflow:
     enabled: true
     image:
         repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/gen3-workflow
-        tag: master
+        tag: temp_trigger_storage_failure
     externalSecrets:
         gen3workflowG3auto: "gen3workflow-g3auto"
     gen3WorkflowConfig:
@@ -101,7 +101,18 @@ gen3-workflow:
 funnel:
     image:
         repository: quay.io/cdis/funnel
-        tag: fix_clean_backlog
+        tag: main-gen3
+    # -- (map) Configuration for network policies created by this chart. Only relevant if "global.netPolicy.enabled" is set to true
+    netPolicy:
+    # -- (array) List of app labels that require ingress to this service
+    ingressApps:
+        - gen3-workflow
+        - revproxy
+    # -- (array) List of apps that this app requires egress to
+    egressApps:
+        - gen3-workflow
+        - revproxy
+
     postgres:
         dbCreate: true
     externalSecrets:
@@ -1719,6 +1730,19 @@ revproxy:
             group: devplanetv2
             sslPolicy: ELBSecurityPolicy-TLS13-1-2-FIPS-2023-04
     replicas: 1
+    netPolicy:
+        # -- (array) List of app labels that require ingress to this service
+        ingressApps:
+            - portal
+            - sowerjob
+            - ssjdispatcherjob
+            - funnel
+
+        # -- (array) List of apps that this app requires egress to
+        egressApps:
+            - portal
+            - sowerjob
+            - funnel
 
 sower:
     enabled: false
