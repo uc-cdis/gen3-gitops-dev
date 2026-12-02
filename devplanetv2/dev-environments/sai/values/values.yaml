@@ -150,7 +150,7 @@ orthanc:
         tag: orthancteam-tag-24.3.5-AL2
 
 peregrine:
-    enabled: true
+    enabled: false
 
 requestor:
     enabled: true
@@ -442,7 +442,7 @@ metadata:
 
 
 portal:
-    enabled: true
+    enabled: false
     gitops:
         css:
             ":root {\n    --primary-color: #e19722;\n    --secondary-color: #e19722;\n\
