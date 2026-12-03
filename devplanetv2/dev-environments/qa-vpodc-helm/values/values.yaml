@@ -98,11 +98,8 @@ arborist:
     tag: "2026.11"
 
 audit:
-  postgres:
-    dbCreate: true
   externalSecrets:
     auditG3auto: qa-vpodc-audit-g3auto
-    pushSecret: true # REVERT: these when audit comes up
     createK8sAuditSecret: true
   serviceAccount:
     annotations:
