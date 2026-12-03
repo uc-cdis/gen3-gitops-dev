@@ -99,6 +99,7 @@ arborist:
 audit:
   externalSecrets:
     auditG3auto: qa-vpodc-audit-g3auto
+    pushSecret: true
   serviceAccount:
     annotations:
       eks.amazonaws.com/role-arn: arn:aws:iam::707767160287:role/devplanetv2--qa-vpodc-helm--audit-sqs-receiver
