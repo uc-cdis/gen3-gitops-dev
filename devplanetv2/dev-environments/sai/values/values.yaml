@@ -109,7 +109,7 @@ gen3-workflow:
 funnel:
     image:
         repository: quay.io/cdis/funnel
-        tag: main-gen3
+        tag: calypr-v0.12.3
     # -- (map) Configuration for network policies created by this chart. Only relevant if "global.netPolicy.enabled" is set to true
     netPolicy:
     # -- (array) List of app labels that require ingress to this service
