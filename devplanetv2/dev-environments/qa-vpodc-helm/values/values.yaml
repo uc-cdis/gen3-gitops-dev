@@ -35,6 +35,7 @@ global:
   portalApp: gitops
   postgres:
     dbCreate: false
+    externalSecret: "devplanetv2-aurora-master-dbcreds"
   revproxyArn: arn:aws:acm:us-east-1:707767160287:certificate/520ede2f-fc82-4bb9-af96-4b4af7deabbd
   crossplane:
     # -- (bool) Set to true if deploying to AWS and want to use crossplane for AWS resources.
