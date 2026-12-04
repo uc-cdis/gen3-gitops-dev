@@ -376,7 +376,7 @@ postgresql:
 fence:
   enabled: true
   image:
-    tag: chore_test-ras
+    tag: master
   externalSecrets:
     createK8sFenceConfigSecret: false
     createK8sJwtKeysSecret: true
