@@ -1197,13 +1197,22 @@ revproxy:
     aws:
       mtls:
         enabled: true
-        port: 443
-        mode: verify
-        trustStore: "truststore"
-        mtlsHostname: ""
-        ignoreClientCertificateExpiry: false
-        advertiseTrustStoreCaNames: "off"
+        #port: 443
+        #mode: verify
+        #trustStore: "truststore"
+        #mtlsHostname: ""
+        #ignoreClientCertificateExpiry: false
+        #advertiseTrustStoreCaNames: "off"
       group: qa-dcp-helm
+mtls:
+  caBundle: ""
+  caBundleConfigMap: ""
+  verifier:
+    image:
+      repository: quay.io/cdis/mtls-verifier
+      tag: master
+    port: 8090
+    resources: {}
 sheepdog:
   autoscaling:
     enabled: true
