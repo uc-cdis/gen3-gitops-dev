@@ -13,7 +13,7 @@ arborist:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/arborist
-    tag: "2026.10"
+    tag: "2026.12"
 audit:
   enabled: true
   externalSecrets:
@@ -21,7 +21,7 @@ audit:
     dbcreds: qaheal-audit-creds
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/audit-service
-    tag: "2026.10"
+    tag: "2026.12"
   serviceAccount:
     annotations:
       eks.amazonaws.com/role-arn: arn:aws:iam::707767160287:role/devplanetv2--qaheal-helm--audit-sqs-receiver
@@ -49,7 +49,7 @@ dashboard:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/gen3-statics
-    tag: "2026.10"
+    tag: "2026.12"
   serviceAccount:
     annotations:
       eks.amazonaws.com/role-arn: arn:aws:iam::707767160287:role/devplanetv2--qaheal-helm--dashboard-access
@@ -73,7 +73,7 @@ fence:
     dbcreds: qaheal-fence-creds
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/fence
-    tag: "2026.10"
+    tag: "2026.12"
   FENCE_CONFIG_PUBLIC:
     # Setting the HIDE_IDPS list will hide items from the InCommons drop down list
     # eg, HIDE_IDPS = ["https://idp.uca.fr/idp/shibboleth", "urn:mace:incommon:osu.edu"]
@@ -143,7 +143,7 @@ guppy:
       type: file
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/guppy
-    tag: "2026.10"
+    tag: "2026.12"
 hatchery:
   enabled: true
   replicaCount: 3
@@ -181,7 +181,7 @@ hatchery:
         "sidecar": {
           "cpu-limit": "1.0",
           "memory-limit": "256Mi",
-          "image": "quay.io/cdis/ecs-ws-sidecar:2026.10",
+          "image": "quay.io/cdis/ecs-ws-sidecar:2026.12",
           "env": {
             "NAMESPACE": "qaheal-helm",
             "USER_UID": "1010"
@@ -315,7 +315,7 @@ indexd:
     dbcreds: qaheal-indexd-creds
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/indexd
-    tag: "2026.10"
+    tag: "2026.12"
 metadata:
   aggMdsConfig: |-
     {
@@ -1402,7 +1402,7 @@ metadata:
       memory: "1Gi"
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/metadata-service
-    tag: "2026.10"
+    tag: "2026.12"
   useAggMds: true
   schedule: "0 14,20 * * *"
   suspendCronjob: true
@@ -1413,7 +1413,7 @@ manifestservice:
     manifestserviceG3auto: qaheal-manifestservice-g3auto
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/manifestservice
-    tag: "2026.10"
+    tag: "2026.12"
   serviceAccount:
     annotations:
       eks.amazonaws.com/role-arn: arn:aws:iam::707767160287:role/devplanetv2--qaheal-helm--manifest-service-sa
@@ -1425,7 +1425,7 @@ peregrine:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/peregrine
-    tag: "2026.10"
+    tag: "2026.12"
   externalSecrets:
     dbcreds: qaheal-peregrine-creds
 portal:
@@ -1474,7 +1474,7 @@ sheepdog:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/sheepdog
-    tag: "2026.10"
+    tag: "2026.12"
   externalSecrets:
     dbcreds: qaheal-sheepdog-creds
 sower:
@@ -1487,7 +1487,7 @@ sower:
     sowerjobsG3auto: qaheal-sower-jobs-g3auto
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/sower
-    tag: "2026.10"
+    tag: "2026.12"
   sowerConfig:
     - action: batch-export
       activeDeadlineSeconds: 600
@@ -1516,8 +1516,8 @@ ssjdispatcher:
     credsFile: qaheal-ssjdispatcher-creds
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/ssjdispatcher
-    tag: "2026.10"
-  indexing: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/indexs3client:2026.10
+    tag: "2026.12"
+  indexing: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/indexs3client:2026.12
 wts:
   enabled: true
   externalSecrets:
@@ -1527,7 +1527,7 @@ wts:
     dbcreds: qaheal-wts-creds
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/workspace-token-service
-    tag: "2026.10"
+    tag: "2026.12"
 zendesk-wrapper:
   enabled: true
   image:
