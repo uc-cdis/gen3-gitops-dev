@@ -100,7 +100,7 @@ gen3-fhir-proxy:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/gen3-fhir-proxy
-    tag: 'feat_uscore_ig'
+    tag: 'feat_initial-release-feedback'
     pullPolicy: Always
   service:
     port: 8007
@@ -748,6 +748,22 @@ fence:
       visa_types:
         ras: ["https://ras.nih.gov/visas/v1", "https://ras.nih.gov/visas/v1.1"]
     RAS_USERINFO_ENDPOINT: "/openid/connect/v1.1/userinfo"
+
+    # SMART on FHIR: allow patient/, user/, system/, launch/ scope prefixes so that
+    # Inferno SMART clients can request patient-scoped tokens (e.g. patient/Patient.read).
+    EXTRA_ALLOWED_SCOPE_PREFIXES:
+      - "patient/"
+      - "user/"
+      - "system/"
+      - "launch/"
+
+    EXTRA_ALLOWED_SCOPES:
+      - "openid"
+      - "fhirUser"
+      - "profile"
+      - "online_access"
+      - "offline_access"
+      - "launch"
 
     # SMART on FHIR: fhirUser claim generation
     # When fhirUser scope is requested and the user has a fhir_user_id tag,
