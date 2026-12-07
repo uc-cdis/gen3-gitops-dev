@@ -1203,7 +1203,7 @@ revproxy:
         #mtlsHostname: ""
         #ignoreClientCertificateExpiry: false
         #advertiseTrustStoreCaNames: "off"
-      group: devplanetv2
+      group: devplanetv2-mtls
       sslPolicy: ELBSecurityPolicy-TLS13-1-2-FIPS-2023-04
 mtls:
   caBundle: ""
