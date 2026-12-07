@@ -301,6 +301,7 @@ revproxy:
     aws:
       # Do not change- this will break DNS for your env.
       group: devplanetv2
+      sslPolicy: ELBSecurityPolicy-TLS13-1-3-FIPS-PQ-2025-09
   additionalConfigs:
     guppy-service.conf: |-
       location /guppy/ {

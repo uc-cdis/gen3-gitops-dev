@@ -1204,7 +1204,7 @@ revproxy:
         #ignoreClientCertificateExpiry: false
         #advertiseTrustStoreCaNames: "off"
       group: devplanetv2-mtls
-      sslPolicy: ELBSecurityPolicy-TLS13-1-2-FIPS-2023-04
+      sslPolicy: ELBSecurityPolicy-TLS13-1-3-FIPS-PQ-2025-09
 mtls:
   caBundle: ""
   caBundleConfigMap: ""
