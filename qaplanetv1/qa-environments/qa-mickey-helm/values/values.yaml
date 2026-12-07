@@ -441,7 +441,7 @@ revproxy:
   ingress:
     aws:
       group: qaplanetv1
-      sslPolicy: ELBSecurityPolicy-TLS13-1-2-FIPS-2023-04
+      sslPolicy: ELBSecurityPolicy-TLS13-1-3-FIPS-PQ-2025-09
 sheepdog:
   autoscaling:
     enabled: false
