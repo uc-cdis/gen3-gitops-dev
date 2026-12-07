@@ -1196,7 +1196,7 @@ revproxy:
   ingress:
     aws:
       mtls:
-        enabled: false
+        enabled: true
         #port: 443
         #mode: verify
         #trustStore: "truststore"
