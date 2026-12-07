@@ -318,7 +318,7 @@ revproxy:
   enabled: true
   ingress:
     annotations:
-      alb.ingress.kubernetes.io/tags: Environment=devplanetv2
+      alb.ingress.kubernetes.io/tags: Environment=devplanetv2-internal
       alb.ingress.kubernetes.io/group.name: devplanetv2-internal
       alb.ingress.kubernetes.io/ssl-policy: ELBSecurityPolicy-TLS13-1-3-FIPS-PQ-2025-09
 
