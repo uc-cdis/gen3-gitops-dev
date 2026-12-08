@@ -1078,12 +1078,16 @@ workspace-proxy:
     - "@jupyterlab/docmanager-extension:download"
     - "@jupyterlab/filebrowser-extension:download"
     - "@jupyterlab/notebook-extension:export"
-    - "@jupyterlab/workspaces-extension:menu"
-    - "@jupyterlab/workspaces-extension:commands"
+    # Whole package (File > Workspaces, workspace commands, sidebar, indicator). Its plugins
+    # depend on each other, so disabling only :commands makes :sidebar and :indicator error.
+    - "@jupyterlab/workspaces-extension"
     - "@hadim/jupyter-archive"    # "Download as an Archive" (whole package; its only plugin is :archive)
-  # Answered with 403 by the proxy (whole path segments, any method).
+  # Answered with 403 by the proxy (whole path segments, any method); the revproxy turns
+  # that into a redirect to /no-workspace-access. /nbconvert is notebook export,
+  # /directories is the jupyter-archive "Download as an Archive" route.
   blockedPathPrefixes:
     - "/nbconvert"
+    - "/directories"
 
   listenAddr: ":8080"
   jegKernelSpecPolicy: |
