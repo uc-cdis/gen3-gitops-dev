@@ -1068,8 +1068,7 @@ workspace-proxy:
 
   image:
     repository: quay.io/cdis/multihead-workspace-proxy
-    # 0.0.5 predates disabledExtensions/blockedPathPrefixes; the branch build has them.
-    tag: feat_disable_plugins
+    tag: 0.0.6
     pullPolicy: Always
 
   # JupyterLab plugins disabled in every /lab and /doc page served to a browser.
