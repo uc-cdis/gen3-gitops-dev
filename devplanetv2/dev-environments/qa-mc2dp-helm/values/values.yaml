@@ -25,7 +25,7 @@ aws-sigv4-proxy:
   esEndpoint: vpc-devplanetv2-gen3-metadata-2-xkwr2f3gbxua5mqqi7rhnat4la.us-east-1.es.amazonaws.com
 dashboard:
   dashboardConfig:
-    bucket: dashboard-707767160287-qa-prometheus-gen3
+    bucket: dashboard-707767160287-devplanetv2-gen3
     prefix: qa-prometheus.planx-pla.net
   enabled: true
   image:
