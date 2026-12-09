@@ -54,7 +54,7 @@ fence:
     dbcreds: qa-prometheus-fence-creds
   image:
     repository: quay.io/cdis/fence
-    tag: "2026.10"
+    tag: "16.0.1"
 fluentd:
   enabled: true
   image:
