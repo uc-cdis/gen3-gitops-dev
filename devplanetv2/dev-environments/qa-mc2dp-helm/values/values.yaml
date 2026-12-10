@@ -63,10 +63,13 @@ fluentd:
 frontend-framework:
   enabled: true
   image:
-    repository: quay.io/cdis/mc2dp-data-platform
-    tag: main
+    repository: quay.io/cdis/commons-frontend-app
+    tag: "v0.13.11"
   customConfig:
-    enabled: false
+    enabled: true
+    repo: https://github.com/uc-cdis/gen3-gitops-dev.git
+    branch: master
+    dir: devplanetv2/dev-environments/qa-mc2dp-helm/values/frontend
   env:
     HATCHERY_URL: "http://hatchery-service"
     HATCHERY_API: "/lw-workspace"
