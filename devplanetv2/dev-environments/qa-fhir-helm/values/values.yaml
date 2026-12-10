@@ -767,12 +767,8 @@ fence:
 
     # SMART on FHIR: fhirUser claim generation
     # When fhirUser scope is requested and the user has a fhir_user_id tag,
-    # fence will add a fhirUser claim: {FHIR_BASE_URL}/{fhir_user_id}
+    # fence will add a fhirUser claim: {base_url}/{fhir_user_id}
     SCOPE_EXTRA_CLAIMS:
       fhirUser:
-        base_url_env: "FHIR_BASE_URL"
+        base_url: "https://qa-fhir.planx-pla.net/fhir"
         user_tag: "fhir_user_id"
-
-  extraEnv:
-    - name: FHIR_BASE_URL
-      value: "https://qa-fhir.planx-pla.net/fhir"
