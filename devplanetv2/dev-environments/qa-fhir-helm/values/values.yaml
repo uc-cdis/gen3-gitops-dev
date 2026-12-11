@@ -30,8 +30,8 @@ global:
     externalSecret: "devplanetv2-aurora-master-password"
     master:
       host: "devplanetv2-aurora-cluster-new.cluster-cwvizkxhzjt8.us-east-1.rds.amazonaws.com"
-  # Wildcard cert for  *.dev.planx-pla.net
-  revproxyArn: arn:aws:acm:us-east-1:707767160287:certificate/798e629d-05ee-4bc5-b51f-a86861f29b68
+  # Wildcard cert for *.planx-pla.net (hostname is not under .dev.)
+  revproxyArn: arn:aws:acm:us-east-1:707767160287:certificate/520ede2f-fc82-4bb9-af96-4b4af7deabbd
   crossplane:
     # -- (bool) Set to true if deploying to AWS and want to use crossplane for AWS resources.
     enabled: true
