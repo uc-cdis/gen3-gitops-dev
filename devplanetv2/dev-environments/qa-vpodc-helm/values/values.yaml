@@ -560,6 +560,24 @@ hatchery:
             "fs-gid": 101,
             "user-volume-location": "/home/jovyan/pd",
             "gen3-volume-location": "/home/jovyan/.gen3"
+          },
+          {
+            "target-port": 8787,
+            "cpu-limit": "1.0",
+            "gpu": false,
+            "memory-limit": "1024Mi",
+            "name": "RStudio (1CPU/1GB RAM, CPU only)",
+            "image": "quay.io/cdis/rstudio:master",
+            "pull_policy": "Always",
+            "env": {
+              "DISABLE_AUTH": "true"
+            },
+            "args": [],
+            "path-rewrite": "/",
+            "use-tls": "false",
+            "ready-probe": "/",
+            "fs-gid": 100,
+            "user-volume-location": "/home/rstudio/pd"
           }
         ]
       }
