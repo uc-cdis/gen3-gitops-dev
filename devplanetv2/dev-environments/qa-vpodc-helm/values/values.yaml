@@ -1086,7 +1086,7 @@ workspace-proxy:
 
   image:
     repository: quay.io/cdis/multihead-workspace-proxy
-    tag: 0.0.6
+    tag: fix_rstudio_routing
     pullPolicy: Always
 
   # JupyterLab plugins disabled in every /lab and /doc page served to a browser.
