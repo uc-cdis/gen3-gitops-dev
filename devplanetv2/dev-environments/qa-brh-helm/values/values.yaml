@@ -51,7 +51,7 @@ fence:
     dbcreds: qa-brh-fence-creds
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/fence
-    tag: "test-cilogon-claims"
+    tag: "feat_cilogon-idp-filtering"
 fluentd:
   enabled: true
   image:
