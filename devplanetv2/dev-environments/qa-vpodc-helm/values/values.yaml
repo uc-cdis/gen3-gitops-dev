@@ -566,8 +566,8 @@ hatchery:
             "cpu-limit": "1.0",
             "gpu": false,
             "memory-limit": "1024Mi",
-            "name": "RStudio (1CPU/1GB RAM, CPU only)",
-            "image": "quay.io/cdis/rstudio:master",
+            "name": "RStudio 4.4.0 (1CPU/1GB RAM, CPU only)",
+            "image": "quay.io/cdis/rstudio:4.4.0",
             "pull_policy": "Always",
             "env": {
               "DISABLE_AUTH": "true"
