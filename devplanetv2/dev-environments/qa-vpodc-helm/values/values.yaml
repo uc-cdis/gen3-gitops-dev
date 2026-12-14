@@ -13,7 +13,7 @@ global:
       enabled: true
       wafAclArn: "arn:aws:wafv2:us-east-1:707767160287:regional/webacl/devplanetv2-waf/30660590-f707-4ecf-aeae-ddfbe381f388"
   dev: false
-  dictionaryUrl: https://s3.amazonaws.com/dictionary-artifacts/vadictionary/0.7.0/schema.json
+  dictionaryUrl: https://s3.amazonaws.com/dictionary-artifacts/vadictionary/1.0.0/schema.json
   dispatcherJobNum: "10"
   environment: qa-vpodc
   externalSecrets:
@@ -128,7 +128,7 @@ etl:
   esEndpoint: elasticsearch
   etlMapping:
     mappings:
-        - name: qa_vpodc_case
+        - name: qavpodc_case
           doc_type: case
           type: aggregator
           root: case
@@ -213,7 +213,7 @@ etl:
                 - name: data_category
                   src: data_category
                   fn: set
-        - name: qa_vpodc_file
+        - name: qavpodc_file
           doc_type: file
           type: collector
           root: None
@@ -289,16 +289,16 @@ guppy:
   authFilterField: auth_resource_path
   enabled: true
   esEndpoint: http://elasticsearch:9200
-  configIndex: qa_array-config
+  configIndex: qavpodc_array-config
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/guppy
     tag: "2026.11"
   indices:
     # - index: etl_mickey
     #   type: patients
-    - index: qa_vpodc_case
+    - index: qavpodc_case
       type: case
-    - index: qa_vpodc_file
+    - index: qavpodc_file
       type: file
     - index: omop_etl_index_cohortb_20251119
       type: cohort_b_patients
