@@ -73,11 +73,32 @@ fence:
     dbcreds: qaheal-fence-creds
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/fence
-    tag: "2026.12"
+    tag: "feat_cilogon-idp-filtering"
   FENCE_CONFIG_PUBLIC:
+    LOGIN_OPTIONS:
+      - name: 'InCommon Login'
+        idp: fence
+        fence_idp: shibboleth
+        # "shib_idps" can be '*' or a list of one or more entity IDs
+        shib_idps: "*"
+      - name: 'Login from Google'
+        idp: google
+      - name: 'ORCID Login'
+        idp: fence
+        fence_idp: orcid
+      - name: "Dev login - set username in 'dev_login' cookie"
+        idp: mock_login
+        secondary: true
+      - name: 'CILogon Login'
+        idp: cilogon
     # Setting the HIDE_IDPS list will hide items from the InCommons drop down list
     # eg, HIDE_IDPS = ["https://idp.uca.fr/idp/shibboleth", "urn:mace:incommon:osu.edu"]
-    HIDE_IDPS: ["https://shib2.swmed.edu/idp/shibboleth"]
+    HIDE_IDPS:
+      - 'http://google.com/accounts/o8/id'                                 # Google
+      - 'http://login.microsoftonline.com/common/oauth2/v2.0/authorize'    # Microsoft
+      - 'http://orcid.org/oauth/authorize'                                 # ORCID
+      - 'http://github.com/login/oauth/authorize'                          # GitHub
+      - "https://shib2.swmed.edu/idp/shibboleth"
 
 fluentd:
   enabled: true
