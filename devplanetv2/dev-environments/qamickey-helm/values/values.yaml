@@ -78,6 +78,28 @@ fence:
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/fence
     tag: master
+  FENCE_CONFIG_PUBLIC:
+    LOGIN_OPTIONS:
+      - name: 'Login from Google'
+        desc: ''
+        idp: google
+    #    secondary: True
+      # - name: 'ORCID Login'
+      #   idp: orcid
+      # - name: 'Microsoft Login'
+      #   idp: microsoft
+      # Cognito login: You may want to edit the name to reflect Cognito's IdP,
+      # especially if Cognito is only using one IdP
+      - name: 'PIV Login'
+        desc: ''
+        idp: cognito
+      - name: 'InCommon Login'
+        idp: fence
+        "fence_idp": "shibboleth"
+        "shib_idps": [
+          "urn:mace:incommon:uchicago.edu"
+        ]
+
 fluentd:
   enabled: true
   image:
