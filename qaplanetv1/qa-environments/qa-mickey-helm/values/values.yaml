@@ -80,12 +80,12 @@ fence:
     tag: master
   FENCE_CONFIG_PUBLIC:
     LOGIN_OPTIONS:
-      - name: 'Login from Google'
-        idp: google
-      - name: 'PIV Login'
-        idp: cognito
-      - name: 'CILogin Login'
-        idp: cilogon
+      - idp: google
+        name: 'Login from Google'
+      - idp: cognito
+        name: 'PIV Login'
+      - idp: cilogon
+        name: 'CILogin Login'
 fluentd:
   enabled: true
   image:
