@@ -78,15 +78,6 @@ fence:
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/fence
     tag: master
-  FENCE_CONFIG_PUBLIC:
-    LOGIN_OPTIONS:
-      - name: 'Login from Google'
-        idp: google
-      - name: 'PIV Login'
-        idp: cognito
-      - name: 'CILogin Login'
-        idp: cilogon
-
 fluentd:
   enabled: true
   image:
