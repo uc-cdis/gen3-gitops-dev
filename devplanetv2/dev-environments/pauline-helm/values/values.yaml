@@ -87,6 +87,9 @@ gen3-workflow:
         DPOP_REQUIRED: true
         DPOP_SHARED_SECRET: dummy-value-not-a-secret
         DPOP_EXEMPT_CLIENT_IDS: ['gCSTEDHzd8R4VJ6zffpgGqWHx30kzgicJJDhddoy']
+        IMAGE_UPLOAD_MANAGER_ROLE_ARN: "arn:aws:iam::143731057154:role/gen3-wf-image-upload-manager"
+        IMAGE_UPLOAD_UPLOADER_ROLE_ARN: "arn:aws:iam::143731057154:role/gen3-wf-image-upload-uploader"
+        IMAGE_UPLOAD_APPROVED_READER_ROLE_ARN: "arn:aws:iam::590183957759:role/gen3-wf-image-upload-reader"
 
 funnel:
     postgres:
