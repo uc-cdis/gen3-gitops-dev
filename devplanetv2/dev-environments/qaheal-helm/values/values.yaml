@@ -91,6 +91,7 @@ fence:
         secondary: true
       - name: 'CILogon Login'
         idp: cilogon
+        upstream_idps: '*'
     # Setting the HIDE_IDPS list will hide items from the InCommons drop down list
     # eg, HIDE_IDPS = ["https://idp.uca.fr/idp/shibboleth", "urn:mace:incommon:osu.edu"]
     HIDE_IDPS:
