@@ -168,7 +168,7 @@ hatchery:
     stataG3auto: "qaheal-stata-workspace-gen3-license"
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/hatchery
-    tag: "2.11.0"
+    tag: "2026.12"
   hatchery:
     json: |-
       {
@@ -314,7 +314,7 @@ heal-cronjobs:
   # Default image for all HEAL cronjobs.
   image:
     repository: quay.io/cdis/awshelper
-    tag: feat_heal-cronjobs
+    tag: master
   cronjobs:
     heal-aggmds-etl:
       vars:
