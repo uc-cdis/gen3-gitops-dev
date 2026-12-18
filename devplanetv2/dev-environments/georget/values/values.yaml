@@ -213,7 +213,14 @@ gen3-workflow:
     GEN3_WORKFLOW_CONFIG:
         APP_DEBUG: true
         ENABLE_JSON_LOGS: false
-        TASK_IMAGE_WHITELIST: ['*']
+        TASK_IMAGE_WHITELIST:
+        - public.ecr.aws/u5x5h6w3/nextflow-approved/public:*
+        - 654654631253.dkr.ecr.us-east-1.amazonaws.com/nextflow-approved/{username}:*
+        - quay.io/nextflow/bash:*
+        - quay.io/curl/curl:latest
+        - quay.io/cdis/nginx:*
+        - quay.io/cdis/amazonlinux-base:3.13-pythonnginx
+        - python:3.9*
         DPOP_REQUIRED: false
         # DPOP_SHARED_SECRET: dummy-value-not-a-secret
 
