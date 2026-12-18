@@ -64,7 +64,7 @@ frontend-framework:
   enabled: true
   image:
     repository: quay.io/cdis/commons-frontend-app
-    tag: "v0.13.11"
+    tag: "v0.13.12.1"
   customConfig:
     enabled: true
     repo: https://github.com/uc-cdis/gen3-gitops-dev.git
