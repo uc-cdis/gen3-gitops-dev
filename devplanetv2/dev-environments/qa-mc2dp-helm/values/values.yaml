@@ -10,7 +10,7 @@ arborist:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/arborist
-    tag: '2026.11'
+    tag: "2026.11"
   externalSecrets:
     dbcreds: qa-prometheus-arborist-creds
 audit:
@@ -30,7 +30,7 @@ dashboard:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/gen3-statics
-    tag: '2026.11'
+    tag: "2026.11"
   serviceAccount:
     annotations:
       eks.amazonaws.com/role-arn: arn:aws:iam::707767160287:role/devplanetv2--qa-prometheus-helm--dashboard-access
@@ -143,7 +143,7 @@ guppy:
   authFilterField: "gen3_discovery.authz"
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/guppy
-    tag: '2026.11'
+    tag: "2026.11"
   indices:
     - index: pdp-commons-commons-index
       type: metadata
@@ -159,7 +159,7 @@ hatchery:
   replicaCount: 2
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/hatchery
-    tag: 'feat_MC2DP-1181-native-sidecars'
+    tag: "feat_MC2DP-1181-native-sidecars"
   hatchery:
     reaper:
       enabled: false
@@ -421,7 +421,7 @@ indexd:
     dbcreds: qa-prometheus-indexd-creds
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/indexd
-    tag: '2026.11'
+    tag: "2026.11"
 manifestservice:
   replicaCount: 2
   enabled: true
@@ -429,293 +429,401 @@ manifestservice:
     manifestserviceG3auto: qa-prometheus-manifestservice-g3auto
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/manifestservice
-    tag: '2026.11'
+    tag: "2026.11"
   serviceAccount:
     annotations:
       eks.amazonaws.com/role-arn: arn:aws:iam::707767160287:role/devplanetv2--qa-prometheus-helm--manifest-service-sa
 metadata:
   aggMdsConfig: |-
     {
-         "configuration": {
-             "schema": {
-                 "_subjects_count": {
-                     "type": "integer"
-                 },
-                 "_manifest": {
-                     "type": "array",
-                     "properties": {
-                         "file_name": {
-                             "type": "string"
-                         },
-                         "file_size": {
-                             "type": "integer"
-                         }
-                     }
-                 },
-                 "tags": {
-                     "type": "array"
-                 },
-                 "advSearchFilters": {
-                     "type": "array",
-                 "properties": {
-                         "key": {
-                             "type": "string"
-                         },
-                         "value": {
-                             "type": "string"
-                         }
-                     }
-                 },
-                 "_unique_id": {},
-                 "study_description": {},
-                 "study_id": {},
-                 "study_url": {},
-                 "project_id": {},
-                 "short_name": {},
-                 "full_name": {},
-                 "commons_url": {},
-                 "commons": {},
-                 "data_source": {},
-                 "disease_type": {},
-                 "primary_site": {},
-                 "authz": {},
-                 "subject_id": {},
-                 "subject_id_list": {},
-                 "subject_apollo_id": {},
-                 "subject_race": {},
-                 "subject_gender": {},
-                 "subject_ethnicity": {},
-                 "subject_metastasis": {},
-                 "subject_cancer_type": {},
-                 "subject_cancer_grade": {},
-                 "subject_cancer_stage": {},
-                 "subject_year_of_birth": {},
-                 "subject_primary_disease": {},
-                 "subject_type_of_exposure": {},
-                 "subject_type_of_exposures": {},
-                 "subject_chemical_agents_of_exposure": {},
-                 "subject_run_id": {},
-                 "subject_class": {},
-                 "subject_group": {},
-                 "subject_project": {},
-                 "subject_rundate": {},
-                 "subject_exp_target": {},
-                 "subject_ionization": {},
-                 "subject_chromatography": {},
-                 "subject_plate": {},
-                 "subject_injection": {},
-                 "subject_plate_position": {},
-                 "mc2dp_global_id": {},
-                 "data_source_project" : {},
-                 "is_synthetic" : {},
-                 "is_data_files" : {},
-                  "data_files": {
-                      "type": "array",
-                      "properties" : {
-                        "file_data_size": {
+      "configuration": {
+          "schema": {
+              "_subjects_count": {
+                  "type": "integer"
+              },
+              "_manifest": {
+                  "type": "array",
+                  "properties": {
+                      "file_name": {
+                          "type": "string"
+                      },
+                      "file_size": {
                           "type": "integer"
-                        }
                       }
-                  },
-                 "filesCount": {
-                     "type": "array",
-                     "properties": {
-                         "_typename": {
-                             "type": "string"
-                         },
-                         "data_category": {
-                             "type": "string"
-                         },
-                         "file_type": {
-                             "type": "string"
-                         },
-                         "files_count": {
-                             "type": "integer"
-                         }
-                     }
-                 },
-                 "versions": {
-                     "type": "array",
-                     "properties": {
-                         "_typename": {
-                             "type": "string"
-                         },
-                         "number": {
-                             "type": "string"
-                         }
-                     }
-                 },
-                 "supplementaryFilesCount": {
-                     "type": "array",
-                     "properties": {
-                         "_typename": {
-                             "type": "string"
-                         },
-                         "data_category": {
-                             "type": "string"
-                         },
-                         "file_type": {
-                             "type": "string"
-                         },
-                         "files_count": {
-                             "type": "integer"
-                         }
-                     }
-                 },
-                 "nonSupplementaryFilesCount": {
-                     "type": "array",
-                     "properties": {
-                         "_typename": {
-                             "type": "string"
-                         },
-                         "data_category": {
-                             "type": "string"
-                         },
-                         "file_type": {
-                             "type": "string"
-                         },
-                         "files_count": {
-                             "type": "integer"
-                         }
-                     }
-                 }
-             },
-             "settings": {
-                 "cache_drs": true,
-                 "array_config_prefix": "gen3_discovery"
-             }
-         },
-         "adapter_commons": {
-              "aggregated-subject-level-metadata": {
-                  "mds_url": "https://api.gdc.cancer.gov/cases?filters=%7B%22op%22:%22and%22,%22content%22:[%7B%22op%22:%22in%22,%22content%22:%7B%22field%22:%22cases.project.program.name%22,%22value%22:[%22APOLLO%22,%22VAREPOP%22]%7D%7D]%7D&fields=id,submitter_id,demographic.gender,demographic.race,demographic.ethnicity,diagnoses.ajcc_pathologic_m,diagnoses.tumor_grade,diagnoses.ajcc_pathologic_stage,exposures.tobacco_smoking_status,exposures.pack_years_smoked,disease_type,diagnoses.primary_diagnosis,primary_site,project.project_id,id",
-                  "commons_url": "api.gdc.cancer.gov",
-                  "adapter": "gdc",
-                  "filters": {
-                      "size": 100
-                  },
-                 "keep_original_fields": false,
-                 "field_mappings": {
-                     "authz": {
-                        "type": "string",
-                        "default" : "/open"
-                     },
-                     "tags": [
-                        {
-                            "name": "path:disease_type",
-                            "category": "disease_type"
-                        },
-                        {
-                            "name": "path:primary_site",
-                            "category": "primary_site"
-                        }
-                    ],
-                     "_unique_id": "path:submitter_id",
-                     "disease_type": "path:disease_type",
-                     "primary_site": "path:primary_site",
-                     "commons": "GDC",
-                     "subject_id_list": "path:submitter_id",
-                  "subject_metastasis": "path:diagnoses[*].ajcc_pathologic_m",
-                  "subject_cancer_type": "path:diagnoses[*].primary_diagnosis",
-                  "data_source_project": "path:project.project_id",
-                  "subject_cancer_grade": {
-                      "path": "diagnoses[*].tumor_grade",
-                      "filters": ["normalize_value"],
-                      "filterParams": {
-                          "normalize_value": {
-                              "g1": "I",
-                              "g2": "II",
-                              "g3": "III",
-                              "g4": "IV",
-                              "gx": "Unknown",
-                              "not reported": "Unknown",
-                              "unknown": "Unknown"
-                          }
+                  }
+              },
+              "tags": {
+                  "type": "array"
+              },
+              "advSearchFilters": {
+                  "type": "array",
+                  "properties": {
+                      "key": {
+                          "type": "string"
                       },
-                      "default": ""
-                  },
-                  "subject_cancer_stage": {
-                      "path": "diagnoses.ajcc_pathologic_stage",
-                      "filters": ["normalize_value"],
-                      "filterParams": {
-                          "normalize_value": {
-                              "stage 0": "0",
-                              "stage 0a": "0A",
-                              "stage i": "I",
-                              "stage ia": "IA",
-                              "stage ib": "IB",
-                              "stage ii": "II",
-                              "stage iia": "IIA",
-                              "stage iib": "IIB",
-                              "stage iii": "III",
-                              "stage iiia": "IIIA",
-                              "stage iiib": "IIIB",
-                              "stage iiic": "IIIC",
-                              "stage iv": "IV",
-                              "stage iva": "IVA",
-                              "stage ivc": "IVC",
-                              "not reported": "Unknown",
-                              "unknown": "Unknown"
-                          }
+                      "value": {
+                          "type": "string"
+                      }
+                  }
+              },
+              "_unique_id": {},
+              "study_description": {},
+              "study_id": {},
+              "study_url": {},
+              "project_id": {},
+              "short_name": {},
+              "full_name": {},
+              "commons_url": {},
+              "commons": {},
+              "data_source": {},
+              "disease_type": {},
+              "primary_site": {},
+              "authz": {},
+              "subject_id": {},
+              "subject_id_list": {},
+              "subject_apollo_id": {},
+              "subject_race": {},
+              "subject_gender": {},
+              "subject_ethnicity": {},
+              "subject_metastasis": {},
+              "subject_cancer_type": {},
+              "subject_cancer_grade": {},
+              "subject_cancer_stage": {},
+              "subject_year_of_birth": {},
+              "subject_primary_disease": {},
+              "subject_type_of_exposure": {},
+              "subject_type_of_exposures": {},
+              "subject_chemical_agents_of_exposure": {},
+              "mc2dp_global_id": {},
+              "data_source_project" : {},
+              "is_synthetic" : {},
+              "is_data_files" : {},
+              "data_files": {
+                  "type": "array",
+                  "properties" : {
+                      "file_data_size": {
+                          "type": "integer"
+                      }
+                  }
+              },
+
+              "data_drop_date": {},
+              "values_of_data_source_ids": {},
+              "data_source_ids_array": {
+                  "type": "array",
+                  "properties": {
+                      "id_type": {
+                          "type": "string"
                       },
-                      "default": ""
-                  },
-                  "subject_primary_disease": "path:diagnoses[*].primary_diagnosis",
-                  "subject_type_of_exposures": "path:exposures[*].tobacco_smoking_status",
-                  "subject_ethnicity": {
-                      "path": "demographic.ethnicity",
-                      "filters": ["normalize_value"],
-                      "filterParams": {
-                          "normalize_value": {
-                              "hispanic or latino": "Hispanic or Latino",
-                              "not hispanic or latino": "Not Hispanic or Latino",
-                              "not reported": "Declined to Answer",
-                              "not allowed to collect": "Declined to Answer",
-                              "unknown": "Unknown"
-                          }
+                      "id_value": {
+                          "type": "string"
+                      }
+                  }
+              },
+              "values_of_exposures": {},
+              "type_of_exposures_array": {
+                  "type": "array",
+                  "properties": {
+                      "name": {
+                          "type": "string"
                       },
-                      "default": ""
-                  },
-                  "subject_gender": {
-                      "path": "demographic.gender",
-                      "filters": ["normalize_value"],
-                      "filterParams": {
-                          "normalize_value": {
-                              "male": "Male",
-                              "female": "Female",
-                              "not reported": "Not Reported",
-                              "unknown": "Not Reported",
-                              "not allowed to collect": "Not Reported"
-                          }
+                      "category": {
+                          "type": "string"
                       },
-                      "default": ""
-                  },
-                  "subject_race": {
-                      "path": "demographic.race",
-                      "filters": ["normalize_value"],
-                      "filterParams": {
-                          "normalize_value": {
-                              "white": "White",
-                              "black or african american": "Black or African American",
-                              "asian": "Asian",
-                              "american indian or alaska native": "American Indian / Alaskan Native",
-                              "native hawaiian or other pacific islander": "Native Hawaiian or Other Pacific Islander",
-                              "other": "Other",
-                              "not reported": "Not Reported",
-                              "not allowed to collect": "Declined to Answer",
-                              "unknown": "Not Reported"
-                          }
+                      "data_source": {
+                          "type": "string"
+                      }
+                  }
+              },
+              "metabolite": {},
+              "tumor_mutation": {},
+              "treatment": {},
+
+              "number_of_files": {
+                  "type": "integer"
+              },
+              "total_file_data_size": {
+                  "type": "integer"
+              },
+              "values_of_file_data_sources": {},
+              "values_of_file_data_types": {},
+              "values_of_file_subtypes": {},
+              "values_of_file_permissions": {},
+              "file_data_sources_array": {
+                  "type": "array",
+                  "properties": {
+                      "name": {
+                          "type": "string"
                       },
-                      "default": ""
+                      "count": {
+                          "type": "integer"
+                      }
+                  }
+              },
+              "file_data_types_array": {
+                  "type": "array",
+                  "properties": {
+                      "name": {
+                          "type": "string"
+                      },
+                      "count": {
+                          "type": "integer"
+                      }
+                  }
+              },
+
+              "number_of_exposures": {
+                  "type": "integer"
+              },
+              "alcohol_history": {},
+              "alcohol_current_use": {},
+              "alcohol_intensity": {},
+              "alcohol_type": {},
+              "alcohol_duration_years": {},
+              "tobacco_smoking_status": {},
+              "type_of_tobacco_used": {},
+              "type_of_smoke_exposure": {},
+              "cigarettes_per_day": {},
+              "pack_years_smoked": {},
+              "tobacco_smoking_duration_years": {},
+              "chemical_exposure_type": {},
+              "environmental_exposure_type": {},
+              "other_exposure_type": {},
+              "exposure_source": {},
+              "exposure_setting": {},
+              "exposure_duration": {},
+              "occupation_type": {},
+              "hobby_exposure_type": {},
+              "military_association": {},
+              "deployment_location": {},
+              "deployment_conflict": {},
+              "exposures": {
+                  "type": "array",
+                  "properties": {
+                      "data_source": {
+                          "type": "string"
+                      }
+                  }
+              },
+
+              "filesCount": {
+                  "type": "array",
+                  "properties": {
+                      "_typename": {
+                          "type": "string"
+                      },
+                      "data_category": {
+                          "type": "string"
+                      },
+                      "file_type": {
+                          "type": "string"
+                      },
+                      "files_count": {
+                          "type": "integer"
+                      }
+                  }
+              },
+              "versions": {
+                  "type": "array",
+                  "properties": {
+                      "_typename": {
+                          "type": "string"
+                      },
+                      "number": {
+                          "type": "string"
+                      }
+                  }
+              },
+              "supplementaryFilesCount": {
+                  "type": "array",
+                  "properties": {
+                      "_typename": {
+                          "type": "string"
+                      },
+                      "data_category": {
+                          "type": "string"
+                      },
+                      "file_type": {
+                          "type": "string"
+                      },
+                      "files_count": {
+                          "type": "integer"
+                      }
+                  }
+              },
+              "nonSupplementaryFilesCount": {
+                  "type": "array",
+                  "properties": {
+                      "_typename": {
+                          "type": "string"
+                      },
+                      "data_category": {
+                          "type": "string"
+                      },
+                      "file_type": {
+                          "type": "string"
+                      },
+                      "files_count": {
+                          "type": "integer"
+                      }
+                  }
+              }
+          },
+          "settings": {
+              "cache_drs": true,
+              "array_config_prefix": "gen3_discovery"
+          }
+      },
+      "adapter_commons": {
+          "aggregated-clinical-metadata": {
+              "mds_url": "https://externalgen3.prometheus.data-commons.org/",
+              "commons_url": "externalgen3.prometheus.data-commons.org",
+              "adapter": "gen3",
+              "config": {
+                  "guid_type": "qa_aggregated_clinical_metadata",
+                  "study_field": "gen3_discovery"
+              },
+              "keep_original_fields": false,
+              "field_mappings": {
+                  "authz": {
+                      "type": "string",
+                      "default": "/open"
                   },
-                  "data_source": "GDC",
-                  "commons_url": "api.gdc.cancer.gov",
-                  "mc2dp_global_id": "path:submitter_id",
-                  "is_synthetic": "Yes",
-                  "is_data_files": "Yes"
-                 }
-             }
-         }
-     }
+                  "tags": "path:tags",
+                  "_unique_id": "path:mc2dp_global_id",
+                  "mc2dp_global_id": "path:mc2dp_global_id",
+                  "commons": "MC2DP",
+                  "commons_url": "externalgen3.prometheus.data-commons.org",
+                  "data_source": "path:data_source",
+                  "data_source_project": "path:data_source_project",
+                  "data_drop_date": "path:data_drop_date",
+                  "values_of_data_source_ids": "path:values_of_data_source_ids",
+                  "data_source_ids_array": "path:data_source_ids_array",
+                  "disease_type": "path:primary_disease",
+                  "primary_site": "path:cancer_type",
+                  "subject_id": "path:mc2dp_global_id",
+                  "subject_id_list": "path:values_of_data_source_ids",
+                  "subject_apollo_id": "",
+                  "subject_race": "path:race",
+                  "subject_gender": "path:biological_sex",
+                  "subject_ethnicity": "path:ethnicity",
+                  "subject_metastasis": "path:metastasis",
+                  "subject_cancer_type": "path:cancer_type",
+                  "subject_cancer_grade": "path:cancer_grade",
+                  "subject_cancer_stage": "path:cancer_stage",
+                  "subject_year_of_birth": "",
+                  "subject_primary_disease": "path:primary_disease",
+                  "subject_type_of_exposure": "",
+                  "subject_type_of_exposures": "path:values_of_exposures",
+                  "subject_chemical_agents_of_exposure": "",
+                  "values_of_exposures": "path:values_of_exposures",
+                  "type_of_exposures_array": "path:type_of_exposures_array",
+                  "metabolite": "path:metabolite",
+                  "tumor_mutation": "path:tumor_mutation",
+                  "treatment": "path:treatment",
+                  "is_synthetic": "path:is_synthetic",
+                  "is_data_files": "path:is_data_files",
+                  "number_of_files": "path:number_of_files",
+                  "values_of_file_data_sources": "path:values_of_file_data_sources",
+                  "file_data_sources_array": "path:file_data_sources_array",
+                  "values_of_file_data_types": "path:values_of_file_data_types",
+                  "file_data_types_array": "path:file_data_types_array",
+                  "study_description": "",
+                  "study_id": "",
+                  "study_url": "",
+                  "project_id": "",
+                  "short_name": "",
+                  "full_name": ""
+              }
+          },
+          "aggregated-file-metadata": {
+              "mds_url": "https://externalgen3.prometheus.data-commons.org/",
+              "commons_url": "externalgen3.prometheus.data-commons.org",
+              "adapter": "gen3",
+              "config": {
+                  "guid_type": "qa_aggregated_file_metadata",
+                  "study_field": "gen3_discovery"
+              },
+              "keep_original_fields": false,
+              "field_mappings": {
+                  "authz": {
+                      "type": "string",
+                      "default": "/open"
+                  },
+                  "_unique_id": "path:mc2dp_global_id",
+                  "mc2dp_global_id": "path:mc2dp_global_id",
+                  "commons": "MC2DP",
+                  "commons_url": "externalgen3.prometheus.data-commons.org",
+                  "subject_id": "path:mc2dp_global_id",
+                  "data_files": "path:files",
+                  "number_of_files": "path:number_of_files",
+                  "total_file_data_size": "path:total_file_data_size",
+                  "values_of_file_data_sources": "path:values_of_file_data_sources",
+                  "file_data_sources_array": "path:file_data_sources_array",
+                  "values_of_file_data_types": "path:values_of_file_data_types",
+                  "file_data_types_array": "path:file_data_types_array",
+                  "values_of_file_subtypes": "path:values_of_file_subtypes",
+                  "values_of_file_permissions": "path:values_of_file_permissions",
+                  "is_data_files": "",
+                  "data_source": "path:values_of_file_data_sources",
+                  "data_source_project": ""
+              }
+          },
+          "aggregated-exposure-metadata": {
+              "mds_url": "https://externalgen3.prometheus.data-commons.org/",
+              "commons_url": "externalgen3.prometheus.data-commons.org",
+              "adapter": "gen3",
+              "config": {
+                  "guid_type": "qa_aggregated_exposure_metadata",
+                  "study_field": "gen3_discovery"
+              },
+              "keep_original_fields": false,
+              "field_mappings": {
+                  "authz": {
+                      "type": "string",
+                      "default": "/open"
+                  },
+                  "_unique_id": "path:mc2dp_global_id",
+                  "mc2dp_global_id": "path:mc2dp_global_id",
+                  "commons": "MC2DP",
+                  "commons_url": "externalgen3.prometheus.data-commons.org",
+                  "subject_id": "path:mc2dp_global_id",
+                  "data_source": "path:data_source",
+                  "values_of_data_source_ids": "path:values_of_data_source_ids",
+                  "subject_id_list": "path:values_of_data_source_ids",
+                  "subject_type_of_exposure": "",
+                  "subject_type_of_exposures": "path:values_of_exposures",
+                  "subject_chemical_agents_of_exposure": "path:chemical_exposure_type",
+                  "number_of_exposures": "path:number_of_exposures",
+                  "values_of_exposures": "path:values_of_exposures",
+                  "type_of_exposures_array": "path:type_of_exposures_array",
+                  "exposures": "path:exposures",
+                  "alcohol_history": "path:alcohol_history",
+                  "alcohol_current_use": "path:alcohol_current_use",
+                  "alcohol_intensity": "path:alcohol_intensity",
+                  "alcohol_type": "path:alcohol_type",
+                  "alcohol_duration_years": "path:alcohol_duration_years",
+                  "tobacco_smoking_status": "path:tobacco_smoking_status",
+                  "type_of_tobacco_used": "path:type_of_tobacco_used",
+                  "type_of_smoke_exposure": "path:type_of_smoke_exposure",
+                  "cigarettes_per_day": "path:cigarettes_per_day",
+                  "pack_years_smoked": "path:pack_years_smoked",
+                  "tobacco_smoking_duration_years": "path:tobacco_smoking_duration_years",
+                  "chemical_exposure_type": "path:chemical_exposure_type",
+                  "environmental_exposure_type": "path:environmental_exposure_type",
+                  "other_exposure_type": "path:other_exposure_type",
+                  "exposure_source": "path:exposure_source",
+                  "exposure_setting": "path:exposure_setting",
+                  "exposure_duration": "path:exposure_duration",
+                  "occupation_type": "path:occupation_type",
+                  "hobby_exposure_type": "path:hobby_exposure_type",
+                  "military_association": "path:military_association",
+                  "deployment_location": "path:deployment_location",
+                  "deployment_conflict": "path:deployment_conflict"
+              }
+          }
+       }
+    }
   aggMdsNamespace: pdp-commons
   enabled: true
   esEndpoint: http://elasticsearch:9200
@@ -735,14 +843,14 @@ peregrine:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/peregrine
-    tag: '2026.11'
+    tag: "2026.11"
 portal:
   enabled: false
 requestor:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/requestor
-    tag: '2026.11'
+    tag: "2026.11"
   externalSecrets:
     dbcreds: qa-prometheus-requestor-creds
 revproxy:
@@ -754,7 +862,7 @@ revproxy:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/nginx
-    tag: '1.30.6'
+    tag: "1.30.6"
   ingress:
     annotations:
       alb.ingress.kubernetes.io/tags: Environment=devplanetv2
@@ -766,7 +874,7 @@ sheepdog:
   enabled: true
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/sheepdog
-    tag: '2026.11'
+    tag: "2026.11"
   externalSecrets:
     dbcreds: qa-prometheus-sheepdog-creds
 ssjdispatcher:
@@ -776,7 +884,7 @@ ssjdispatcher:
     dbcreds: qa-prometheus-ssjdispatcher-creds
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/ssjdispatcher
-    tag: '2026.11'
+    tag: "2026.11"
   indexing: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/indexs3client:2026.11
 wts:
   enabled: true
@@ -787,7 +895,7 @@ wts:
     dbcreds: qa-prometheus-wts-creds
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/workspace-token-service
-    tag: '2026.11'
+    tag: "2026.11"
 
 # AuroraRDSCopy Job configuration
 auroraRdsCopyJob:
@@ -810,10 +918,10 @@ workspace-proxy:
   deploymentNamespace: qa-mc2dp-helm
   workspaceNamespace: jupyter-pods-qa-prometheus
   kubernetesApiServerCIDRs:
-    - "10.100.0.1/32"       # kubernetes ClusterIP (pre-DNAT)
-    - "172.27.140.0/22"     # EKS private subnet (DHCP)
-    - "172.27.136.0/22"     # EKS private subnet (DHCP)
-    - "172.27.132.0/22"     # EKS private subnet (DHCP)
+    - "10.100.0.1/32" # kubernetes ClusterIP (pre-DNAT)
+    - "172.27.140.0/22" # EKS private subnet (DHCP)
+    - "172.27.136.0/22" # EKS private subnet (DHCP)
+    - "172.27.132.0/22" # EKS private subnet (DHCP)
 
   replicaCount: 1
 
