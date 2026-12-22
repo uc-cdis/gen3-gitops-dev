@@ -102,11 +102,8 @@ gen3-fhir-proxy:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/gen3-fhir-proxy
     tag: 'feat_initial-release-feedback'
     pullPolicy: Always
-  service:
-    port: 8007
-    targetPort: 8000
   externalSecrets:
-    fhirCreds: qa-fhir-proxy-gcp-sa    
+    fhirCreds: qa-fhir-proxy-gcp-sa
   config:
     debug: true
     urlPrefix: "/fhir"
@@ -114,18 +111,6 @@ gen3-fhir-proxy:
     isUpstreamCallerTrustedReverseProxy: true
     fhirServerUrl: "https://healthcare.googleapis.com/v1/projects/fhir-test-487914/locations/us-central1/datasets/test_dataset/fhirStores/test_fhirR4_uscore610_store/fhir"
     fhirBackendType: "gcp"
-    fhirBackendGcpSaCreds: "/secrets/gcp/service-account.json"
-  extraEnv:
-    - name: FENCE_BASE_URL
-      value: "https://qa-fhir.planx-pla.net/user"
-  extraVolumes:
-    - name: gcp-fhir-sa
-      secret:
-        secretName: fhir-creds
-  extraVolumeMounts:
-    - name: gcp-fhir-sa
-      mountPath: /secrets/gcp
-      readOnly: true
 
 hatchery:
   externalSecrets:
