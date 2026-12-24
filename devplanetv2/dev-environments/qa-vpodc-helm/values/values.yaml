@@ -1062,6 +1062,42 @@ sheepdog:
   image:
     repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/sheepdog
     tag: "2026.11"
+sower:
+  enabled: true
+  image:
+    repository: 707767160287.dkr.ecr.us-east-1.amazonaws.com/gen3/sower
+    tag: "2026.11"
+  externalSecrets:
+    # Job settings (see sower-jobs/dicom_bundling/README.md), from Secrets Manager.
+    sowerjobsG3auto: qa-vpodc-sower-jobs-g3auto
+    # No pelican jobs here; a local placeholder avoids a missing Secrets Manager secret.
+    createK8sPelicanServiceSecret: true
+  sowerConfig:
+    # Testing the DICOM bundling job (uc-cdis/sower-jobs branch feat/dicom-bundling).
+    - name: dicom-bundling
+      action: bundle-dicom
+      # Created in additional-configs/dicom-bundling-serviceaccount.yaml.
+      serviceAccountName: dicom-bundling-job
+      restart_policy: Never
+      activeDeadlineSeconds: 86400
+      container:
+        name: job-task
+        image: quay.io/cdis/dicom-bundling:feat_dicom-bundling
+        pull_policy: Always
+        env:
+          - name: AWS_DEFAULT_REGION
+            value: us-east-1
+        volumeMounts:
+          - name: creds-volume
+            readOnly: true
+            mountPath: /creds.json
+            subPath: config.json
+        cpu-limit: "1"
+        memory-limit: 1Gi
+      volumes:
+        - name: creds-volume
+          secret:
+            secretName: sower-jobs-g3auto
 wts:
   enabled: true
   externalSecrets:
